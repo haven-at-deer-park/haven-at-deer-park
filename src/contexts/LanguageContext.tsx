@@ -2,7 +2,11 @@
 
 import React, { createContext, useState, useEffect, useContext, ReactNode } from 'react';
 import { en } from '../locales/en';
-import { it } from '../locales/it';
+import { fr } from '../locales/fr';
+import { es } from '../locales/es';
+import { de } from '../locales/de';
+import { zhCN } from '../locales/zh-CN';
+import { zhTW } from '../locales/zh-TW';
 
 type Translations = typeof en;
 
@@ -14,7 +18,11 @@ interface LanguageContextType {
 
 const translations: Record<string, Translations> = {
   en,
-  it
+  fr,
+  es,
+  de,
+  'zh-CN': zhCN,
+  'zh-TW': zhTW,
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -28,6 +36,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     if (savedLanguage && translations[savedLanguage]) {
       setLanguage(savedLanguage);
       setT(translations[savedLanguage]);
+    } else if (savedLanguage && !translations[savedLanguage]) {
+      localStorage.setItem('language', 'en');
     }
   }, []);
 

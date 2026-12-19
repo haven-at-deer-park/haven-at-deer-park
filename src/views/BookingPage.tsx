@@ -263,7 +263,7 @@ export default function BookingPage() {
                 className="glass-card p-4 rounded-xl flex flex-col items-center hover:text-primary transition-colors"
               >
                 <Phone className="h-5 w-5 mb-2 text-primary" />
-                778-773-9915
+                +1 778-773-9915
               </a>
               <a
                 href="mailto:info@havenatdeerpark.com"

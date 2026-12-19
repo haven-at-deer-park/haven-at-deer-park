@@ -155,8 +155,8 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold mb-1">{t.contact.phone}</h3>
-                      <a href="tel:+639816597336" className="text-muted-foreground hover:text-primary transition-colors">
-                        +63 981 659 7336
+                      <a href="tel:+17787739915" className="text-muted-foreground hover:text-primary transition-colors">
+                        +1 778-773-9915
                       </a>
                     </div>
                   </div>

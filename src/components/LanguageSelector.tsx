@@ -13,13 +13,18 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 type Language = {
   code: string;
+  shortLabel: string;
   name: string;
   flag: string;
 };
 
 const languages: Language[] = [
-  { code: "en", name: "English", flag: "🇬🇧" },
-  { code: "it", name: "Italiano", flag: "🇮🇹" },
+  { code: "en", shortLabel: "EN", name: "English", flag: "🇨🇦" },
+  { code: "fr", shortLabel: "FR", name: "Français", flag: "🇫🇷" },
+  { code: "es", shortLabel: "ES", name: "Español", flag: "🇪🇸" },
+  { code: "de", shortLabel: "DE", name: "Deutsch", flag: "🇩🇪" },
+  { code: "zh-CN", shortLabel: "简", name: "简体中文", flag: "🇨🇳" },
+  { code: "zh-TW", shortLabel: "繁", name: "繁體中文", flag: "🇹🇼" },
 ];
 
 export default function LanguageSelector() {
@@ -35,15 +40,17 @@ export default function LanguageSelector() {
     setLanguage(value);
   };
 
+  const currentLang = languages.find((l) => l.code === language) || languages[0];
+
   if (!mounted) {
     return (
       <div className="flex items-center">
         <div
-          className="w-[80px] h-10 flex items-center space-x-2 px-3 py-2 text-sm"
+          className="w-[88px] h-10 flex items-center space-x-2 px-3 py-2 text-sm"
           aria-hidden="true"
         >
           <Globe className="h-4 w-4 shrink-0" />
-          <span>🇬🇧</span>
+          <span>EN</span>
         </div>
       </div>
     );
@@ -52,21 +59,23 @@ export default function LanguageSelector() {
   return (
     <div className="flex items-center">
       <Select value={language} onValueChange={handleLanguageChange}>
-        <SelectTrigger 
-          className="w-[80px] h-10 border-none bg-transparent focus:ring-0" 
+        <SelectTrigger
+          className="w-[96px] h-10 border-none bg-transparent focus:ring-0"
           aria-label="Select Language"
         >
-          <div className="flex items-center space-x-2">
-            <Globe className="h-4 w-4" />
-            <SelectValue placeholder="Select language" />
+          <div className="flex items-center space-x-1.5">
+            <Globe className="h-4 w-4 shrink-0" />
+            <SelectValue placeholder="Language">
+              {currentLang.shortLabel}
+            </SelectValue>
           </div>
         </SelectTrigger>
-        <SelectContent align="start" className="w-[160px]">
-          {languages.map((language) => (
-            <SelectItem key={language.code} value={language.code} className="cursor-pointer">
+        <SelectContent align="start" className="w-[180px]">
+          {languages.map((lang) => (
+            <SelectItem key={lang.code} value={lang.code} className="cursor-pointer">
               <div className="flex items-center space-x-2">
-                <span>{language.flag}</span>
-                <span>{language.name}</span>
+                <span>{lang.flag}</span>
+                <span>{lang.name}</span>
               </div>
             </SelectItem>
           ))}

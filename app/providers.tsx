@@ -7,6 +7,7 @@ import { Toaster as Sonner } from '@/components/ui/sonner';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import { AnalyticsProvider } from '@/components/AnalyticsProvider';
 import { HavenConcierge } from '@/components/HavenConcierge';
+import { FloatingWhatsAppButton } from '@/components/FloatingWhatsAppButton';
 
 const queryClient = new QueryClient();
 
@@ -18,6 +19,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           <AnalyticsProvider>
             <Toaster />
             <Sonner />
+            <FloatingWhatsAppButton />
             <HavenConcierge />
             {children}
           </AnalyticsProvider>
