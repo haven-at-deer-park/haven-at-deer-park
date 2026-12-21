@@ -9,10 +9,10 @@ export const suites: ApartmentProps[] = [
     price: 275,
     capacity: 7,
     size: 950,
-    image: "/images/7-person-kitchen.jpg",
+    image: "/images/7-person-kitchen.webp",
     location: "Mountain View",
     features: ["Wi-Fi", "Full Kitchen", "2 Bathrooms", "Air Conditioning", "Smart TV", "Private Entrance"],
-    externalLink: "https://www.airbnb.com/l/aM4JIC4O"
+    externalLink: "https://www.airbnb.com/l/aM4JIC4O",
   },
   {
     id: "2",
@@ -21,10 +21,10 @@ export const suites: ApartmentProps[] = [
     price: 550,
     capacity: 12,
     size: 1600,
-    image: "/images/12-person-balcony.jpg",
+    image: "/images/12-person-balcony.webp",
     location: "Mountain View",
     features: ["Wi-Fi", "Full Kitchen", "3 Bathrooms", "Media Room", "Walkout Patio", "Laundry Facilities"],
-    externalLink: "https://www.airbnb.com/l/17ciaUP9"
+    externalLink: "https://www.airbnb.com/l/17ciaUP9",
   },
   {
     id: "3",
@@ -33,9 +33,9 @@ export const suites: ApartmentProps[] = [
     price: 995,
     capacity: 20,
     size: 4000,
-    image: "/images/entire-place-exterior.jpg",
+    image: "/images/entire-place-exterior.webp",
     location: "Full Property",
     features: ["Wi-Fi", "2 Full Kitchens", "5 Bathrooms", "Hot Tub", "Media Room", "Entertainment Center"],
-    externalLink: "https://www.airbnb.com/l/ZiLcS9MN"
-  }
+    externalLink: "https://www.airbnb.com/l/ZiLcS9MN",
+  },
 ];

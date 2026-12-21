@@ -1,9 +1,32 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
+import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import '@/index.css';
 import { Providers } from './providers';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { GoogleAnalyticsRouteTracker } from '@/components/GoogleAnalyticsRouteTracker';
+
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-serif',
+  display: 'swap',
+});
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-sans',
+  display: 'swap',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '700'],
+  variable: '--font-mono',
+  display: 'swap',
+});
 
 const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-TNENVMES1N';
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://emvrkeolbpynxkcjpahk.supabase.co';
@@ -20,29 +43,32 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL('https://havenatdeerpark.com'),
   title: {
-    default: 'Haven at Deer Park - Luxury Vacation Rental in Vernon, BC',
-    template: '%s | Haven at Deer Park',
+    default: 'The Haven at Deer Park | Luxury Vacation Rental in Vernon, BC',
+    template: '%s | The Haven at Deer Park',
   },
-  description: 'Haven at Deer Park is a luxury countryside retreat offering peaceful accommodations surrounded by nature in Vernon, BC. Designed for rest, reflection, and rejuvenation, the property features serene landscapes, elegant suites, and easy access to local trails and activities.',
+  description:
+    'The Haven at Deer Park is a spacious 4,000 sq ft mountain and lake retreat in Vernon, BC, steps from Deer Park courts and Okanagan Lake. Book suites for 7, 12, or up to 20 guests.',
   openGraph: {
-    title: 'Haven at Deer Park - Luxury Vacation Rental in Vernon, BC',
-    description: 'Haven at Deer Park is a luxury countryside retreat offering peaceful accommodations surrounded by nature in Vernon, BC. Designed for rest, reflection, and rejuvenation, the property features serene landscapes, elegant suites, and easy access to local trails and activities.',
+    title: 'The Haven at Deer Park | Luxury Vacation Rental in Vernon, BC',
+    description:
+      'Spacious 4,000 sq ft Okanagan group retreat at 9194 Tronson Road, Vernon, BC with covered cedar hot tub, Stay+Play Media Lounge, 3D LED Infinity Floor, and suites for 7, 12, or 20 guests.',
     url: 'https://havenatdeerpark.com',
-    siteName: 'Haven at Deer Park',
+    siteName: 'The Haven at Deer Park',
     images: [
       {
         url: '/images/DJI_0206hdr.JPG',
         width: 1200,
         height: 630,
-        alt: 'Haven at Deer Park aerial view',
+        alt: 'The Haven at Deer Park aerial view in Vernon, BC',
       },
     ],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Haven at Deer Park - Luxury Vacation Rental in Vernon, BC',
-    description: 'Haven at Deer Park is a luxury countryside retreat offering peaceful accommodations surrounded by nature in Vernon, BC.',
+    title: 'The Haven at Deer Park | Luxury Vacation Rental in Vernon, BC',
+    description:
+      'Okanagan Lake mountain retreat at 9194 Tronson Road, Vernon, BC. Suites for 7, 12, or up to 20 guests.',
     images: ['/images/DJI_0206hdr.JPG'],
   },
   icons: {
@@ -54,9 +80,36 @@ export const metadata: Metadata = {
   },
 };
 
+const themeInitScript = `
+  (function() {
+    try {
+      var saved = localStorage.getItem('theme');
+      var theme = saved === 'light' ? 'light' : 'dark';
+      var root = document.documentElement;
+      if (theme === 'dark') {
+        root.classList.add('dark');
+        root.style.colorScheme = 'dark';
+      } else {
+        root.classList.remove('dark');
+        root.style.colorScheme = 'light';
+      }
+    } catch (e) {
+      document.documentElement.classList.add('dark');
+      document.documentElement.style.colorScheme = 'dark';
+    }
+  })();
+`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body>
         <Providers>
           {children}
@@ -71,7 +124,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           strategy="afterInteractive"
         />
 
-        {/* Outbound Click Analytics */}
+        {/* Outbound Click Analytics (Airbnb clicks are handled exclusively by trackAirbnbClick to prevent duplicate logging) */}
         <Script id="outbound-analytics" strategy="afterInteractive">{`
           (function() {
             var SUPABASE_URL = '${SUPABASE_URL}';
@@ -98,16 +151,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               if (!href) return;
               try {
                 var url = new URL(href);
-                if (url.hostname === window.location.hostname) return;
+                var host = url.hostname.toLowerCase();
+                if (host === window.location.hostname.toLowerCase()) return;
+                if (host === 'airbnb.com' || host.endsWith('.airbnb.com') || host === 'airbnb.ca' || host.endsWith('.airbnb.ca')) return;
                 fetch(SUPABASE_URL + '/rest/v1/analytics_outbound_clicks', {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY, 'Authorization': 'Bearer ' + SUPABASE_ANON_KEY, 'Prefer': 'return=minimal' },
                   body: JSON.stringify({ visitor_id: visitorId, session_id: sessionId, destination_url: href, link_text: (link.innerText || link.textContent || '').substring(0, 200), page_path: window.location.pathname, device_type: /mobile|android|iphone/i.test(navigator.userAgent) ? 'mobile' : 'desktop', timestamp: new Date().toISOString() }),
                   keepalive: true
                 }).catch(function(){});
-              } catch (e) {}
+              } catch (err) {}
             }, true);
-            console.log('[Analytics] Outbound click tracking initialized');
           })();
         `}</Script>
       </body>

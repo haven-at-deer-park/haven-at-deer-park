@@ -8,9 +8,9 @@ export const fr = {
     bookNow: "Réserver"
   },
   hero: {
-    subtitle: "NOTRE SANCTUAIRE NATUREL & LODGE DEERPARK",
+    subtitle: "OKANAGAN LANDING · VERNON, COLOMBIE-BRITANNIQUE",
     title: "The Haven at Deer Park",
-    description: "Vivez une escapade paisible entre lac et montagnes dans notre sanctuaire naturel et lodge Deerpark. Entouré des parcs sereins de l'Okanagan, de forêts tranquilles et d'une nature préservée.",
+    description: "Une résidence de 4 000 pi² près du lac Okanagan et des terrains de Deer Park, avec spa en cèdre couvert, salon Stay+Play, plancher infini LED 3D et suites pour 7, 12 ou 20 personnes.",
     bookStay: "Réserver votre séjour",
     exploreApartments: "Découvrir les suites",
     scrollDown: "Défiler vers le bas"
@@ -43,13 +43,13 @@ export const fr = {
   },
   notFound: {
     title: "Page introuvable",
-    description: "Nous n'avons pas trouvé la page que vous cherchez. Peut-être vous êtes-vous égaré au paradis ?",
+    description: "Nous n'avons pas trouvé la page que vous cherchez. Retournez explorer notre retraite lac et montagne à Vernon, C.-B.",
     returnHome: "Retour à l'accueil"
   },
   home: {
     welcome: {
       subtitle: "Notre sanctuaire naturel",
-      title: "Refuge de luxe lac et montagne & Lodge Deerpark",
+      title: "Refuge de luxe lac et montagne à Vernon",
       description1: "Situé au cœur de la beauté naturelle de Vernon dans la vallée de l'Okanagan en Colombie-Britannique, The Haven at Deer Park offre une évasion paisible loin du quotidien. Niché près de la rive ouest du lac Okanagan, notre refuge est entouré de parcs protégés, de forêts préservées et de panoramas montagneux pittoresques.",
       description2: "Que vous planifiiez une retraite bien-être, une réunion de famille, un séjour en montagne ou un moment de détente, nos suites spacieuses et nos équipements uniques répondent à chaque besoin. Chaque suite allie confort moderne et sérénité naturelle.",
       learnMore: "En savoir plus"
@@ -69,7 +69,7 @@ export const fr = {
       ]
     },
     featuredApartments: {
-      subtitle: "Suites du Lodge Deerpark",
+      subtitle: "Suites The Haven",
       title: "Hébergements haut de gamme",
       description: "Découvrez nos suites fraîchement rénovées, offrant confort moderne et prestations de luxe avec de superbes vues sur les montagnes au cœur de notre sanctuaire naturel.",
       viewAll: "Voir toutes les suites"
@@ -79,15 +79,15 @@ export const fr = {
       title: "Le luxe au cœur de la nature",
       description: "Profitez de nos installations exceptionnelles et de nos loisirs uniques pensés pour créer des souvenirs inoubliables.",
       features: {
-        beachfront: {
+        lakeViews: {
           title: "Vues sur le lac et les montagnes",
           description: "Panoramas spectaculaires sur le lac Okanagan et les montagnes environnantes."
         },
-        pools: {
+        hotTub: {
           title: "Spa extérieur (Hot Tub)",
           description: "Bain à remous haut de gamme sous pergola en cèdre avec éclairage d'ambiance LED."
         },
-        restaurant: {
+        kitchenBbq: {
           title: "Cuisine complète et barbecue",
           description: "Cuisines entièrement équipées et installations de barbecue en plein air."
         },
@@ -95,7 +95,7 @@ export const fr = {
           title: "Wi-Fi haut débit",
           description: "Restez connecté grâce à une connexion Internet haut débit gratuite."
         },
-        bar: {
+        entertainment: {
           title: "Salle de divertissement",
           description: "Passerelle LED infinie 3D, karaoké et bornes d'arcade."
         },

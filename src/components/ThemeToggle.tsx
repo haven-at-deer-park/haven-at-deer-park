@@ -2,49 +2,54 @@
 
 import { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export default function ThemeToggle() {
-  const [isDark, setIsDark] = useState(false);
+  const [isDark, setIsDark] = useState(true);
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    const isDarkMode = localStorage.getItem("theme") === "dark" || 
-      (!localStorage.getItem("theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
-    
-    setIsDark(isDarkMode);
-    
-    if (isDarkMode) {
-      document.documentElement.classList.add("dark");
+    setMounted(true);
+    const saved = localStorage.getItem("theme");
+    const dark = saved !== "light";
+    setIsDark(dark);
+    const root = document.documentElement;
+    if (dark) {
+      root.classList.add("dark");
+      root.style.colorScheme = "dark";
     } else {
-      document.documentElement.classList.remove("dark");
+      root.classList.remove("dark");
+      root.style.colorScheme = "light";
     }
   }, []);
 
   const toggleTheme = () => {
-    setIsDark(!isDark);
-    
-    if (isDark) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    } else {
-      document.documentElement.classList.add("dark");
+    const nextDark = !isDark;
+    setIsDark(nextDark);
+    const root = document.documentElement;
+    if (nextDark) {
+      root.classList.add("dark");
+      root.style.colorScheme = "dark";
       localStorage.setItem("theme", "dark");
+    } else {
+      root.classList.remove("dark");
+      root.style.colorScheme = "light";
+      localStorage.setItem("theme", "light");
     }
   };
 
   return (
-    <Button
-      variant="ghost"
-      size="icon"
+    <button
+      type="button"
       onClick={toggleTheme}
-      className="rounded-full w-10 h-10 transition-all duration-300 hover:bg-muted"
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border/70 bg-secondary/70 text-foreground transition-colors hover:border-primary/60 hover:text-primary"
     >
-      {isDark ? (
-        <Sun className="h-5 w-5 transition-transform duration-500 rotate-0" />
+      {mounted ? (
+        isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />
       ) : (
-        <Moon className="h-5 w-5 transition-transform duration-500 rotate-0" />
+        <Sun className="h-4 w-4" />
       )}
-      <span className="sr-only">Toggle theme</span>
-    </Button>
+    </button>
   );
 }

@@ -104,7 +104,7 @@ function normalizePreferredContact(input: string): 'WhatsApp' | 'SMS' | null {
  * Validate phone number with strict digit-count rules.
  * - 10 digits: US/Canada local (e.g. 7787739915)
  * - 11 digits starting with 1: US/Canada with country code (e.g. 17787739915)
- * - Starts with + and 8-15 digits: international (e.g. +639816597336)
+ * - Starts with + and 8-15 digits: international (e.g. +17787739915)
  * - Everything else: rejected
  */
 function isValidPhone(input: string): boolean {
@@ -263,11 +263,7 @@ function buildContextExcerpt(msgs: Message[]): string {
 
 export const HavenConcierge = () => {
   const pathname = usePathname();
-  
-  // Hide concierge on admin pages
-  if (pathname?.startsWith('/admin')) {
-    return null;
-  }
+  const isAdminRoute = Boolean(pathname?.startsWith('/admin'));
 
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<Message[]>([]);
@@ -289,13 +285,14 @@ export const HavenConcierge = () => {
 
   // Show notification badge after 5 seconds
   useEffect(() => {
+    if (isAdminRoute) return;
     const timer = setTimeout(() => {
       if (!isOpen) {
         setShowBadge(true);
       }
     }, 5000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [isAdminRoute, isOpen]);
 
   // Hide badge when chat opens
   useEffect(() => {
@@ -535,7 +532,7 @@ export const HavenConcierge = () => {
 
         // Handle user asking a question during summary collection
         if (/^(what|how|do you|can you|is there|are there|does|where|when)\b/i.test(lower) && AMENITIES_KEYWORDS.test(lower)) {
-          setMessages(prev => [...prev, { role: 'assistant', content: 'Haven includes amenities such as hot tub access, the Infinite Walkway, karaoke, arcade games, and gaming consoles. Would you like our team to follow up about amenities, booking, pricing, or something else?' }]);
+          setMessages(prev => [...prev, { role: 'assistant', content: 'Haven includes amenities such as hot tub access, the 3D LED Infinity Floor, karaoke, arcade games, and gaming consoles. Would you like our team to follow up about amenities, booking, pricing, or something else?' }]);
           setIsLoading(false);
           return; // Stay in collecting_summary
         }
@@ -594,7 +591,7 @@ export const HavenConcierge = () => {
             content: "Please provide a date, date range, or say 'not sure yet' if you are unsure.",
           }]);
           setIsLoading(false);
-          return; // Stay in collecting_dates_optional — do NOT move to party size
+          return; // Stay in collecting_dates_optional: do NOT move to party size
         }
 
         // Normalize unsure answers to a clean value
@@ -633,7 +630,7 @@ export const HavenConcierge = () => {
             content: 'About how many guests will be staying or attending? You can give an estimate, or say "not sure" if you are unsure.',
           }]);
           setIsLoading(false);
-          return; // Stay in collecting_party_size_optional — do NOT submit
+          return; // Stay in collecting_party_size_optional: do NOT submit
         }
 
         // Valid answer: number or explicit unsure
@@ -720,18 +717,22 @@ export const HavenConcierge = () => {
     }
   };
 
+  if (isAdminRoute) {
+    return null;
+  }
+
   return (
     <>
       {/* Floating Chat Button - Fixed bottom right with attention animation */}
       {!isOpen && (
-        <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 flex items-center gap-2">
-          <span className="hidden sm:inline text-sm font-medium bg-background/95 backdrop-blur-sm px-3 py-2 rounded-lg shadow-md border animate-fade-in">
+        <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
+          <span className="hidden xl:inline text-xs font-medium tracking-wide bg-card/90 backdrop-blur-md text-foreground px-3 py-2 rounded-full shadow-md border border-border">
             Chat with Haven Concierge
           </span>
           <div className="relative">
             <Button
               onClick={() => setIsOpen(true)}
-              className="h-12 w-12 sm:h-14 sm:w-14 rounded-full shadow-lg bg-primary hover:bg-primary/90 animate-bounce-gentle hover:animate-none"
+              className="h-12 w-12 sm:h-14 sm:w-14 rounded-full shadow-lg bg-primary text-primary-foreground hover:bg-primary/90 transition-transform hover:scale-105"
               size="icon"
               aria-label="Open Haven Concierge chat"
             >
