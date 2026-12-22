@@ -8,9 +8,9 @@ export const de = {
     bookNow: "Jetzt buchen"
   },
   hero: {
-    subtitle: "UNSER NATURSCHUTZGEBIET & DEERPARK LODGE",
+    subtitle: "OKANAGAN LANDING · VERNON, BRITISH COLUMBIA",
     title: "The Haven at Deer Park",
-    description: "Erleben Sie eine ruhige Auszeit am Bergsee in unserem Naturrefugium und der erstklassigen Deerpark Lodge. Umgeben von den friedlichen Okanagan-Parks, ruhigen Wäldern und unberührter Natur.",
+    description: "Ein 4.000 sq ft großes Gruppenrefugium nahe dem Okanagan Lake und den Plätzen von Deer Park mit überdachtem Whirlpool, Stay+Play Media Lounge, 3D-LED-Infinity-Boden und Suiten für 7, 12 oder 20 Gäste.",
     bookStay: "Aufenthalt buchen",
     exploreApartments: "Suiten entdecken",
     scrollDown: "Nach unten scrollen"
@@ -43,13 +43,13 @@ export const de = {
   },
   notFound: {
     title: "Seite nicht gefunden",
-    description: "Die gesuchte Seite wurde nicht gefunden. Vielleicht haben Sie im Paradies falsch abgebogen?",
+    description: "Die gesuchte Seite wurde nicht gefunden. Kehren Sie zu unserem Berg- und Seerefugium in Vernon, BC zurück.",
     returnHome: "Zur Startseite"
   },
   home: {
     welcome: {
       subtitle: "Unser Naturrefugium",
-      title: "Luxuriöses Bergsee-Refugium & Deerpark Lodge",
+      title: "Luxuriöses Okanagan Berg- und Seerefugium",
       description1: "Eingebettet in die ruhige Natur von Vernon im Okanagan Valley in British Columbia bietet The Haven at Deer Park eine friedliche Auszeit vom Alltag. Nahe dem Westufer des Okanagan Lake gelegen, umgeben von geschützten Parks, unberührten Wäldern und malerischen Bergpanoramen.",
       description2: "Ob Wellness-Retreat, Familientreffen, Bergurlaub oder ruhige Erholung: Unsere geräumigen Unterkünfte und einzigartigen Annehmlichkeiten erfüllen jeden Wunsch. Jede Suite verbindet modernen Komfort mit der Ruhe der Natur.",
       learnMore: "Mehr erfahren"
@@ -69,7 +69,7 @@ export const de = {
       ]
     },
     featuredApartments: {
-      subtitle: "Deerpark Lodge Suiten",
+      subtitle: "The Haven Suiten",
       title: "Erstklassige Unterkünfte",
       description: "Entdecken Sie unsere frisch renovierten Lodge-Suiten mit modernem Komfort, luxuriöser Ausstattung und beeindruckendem Bergblick in unserem ruhigen Naturrefugium.",
       viewAll: "Alle Suiten ansehen"
@@ -79,15 +79,15 @@ export const de = {
       title: "Luxus in der Natur",
       description: "Genießen Sie unsere außergewöhnliche Ausstattung und einzigartige Unterhaltungsmöglichkeiten für unvergessliche Erinnerungen.",
       features: {
-        beachfront: {
+        lakeViews: {
           title: "See- & Bergblick",
           description: "Atemberaubende Ausblicke auf den Okanagan Lake und die umliegenden Berge."
         },
-        pools: {
+        hotTub: {
           title: "Außen-Whirlpool",
           description: "Hochwertiger Whirlpool unter einer Zedernholz-Pergola mit LED-Stimmungsbeleuchtung."
         },
-        restaurant: {
+        kitchenBbq: {
           title: "Vollküche & Grill",
           description: "Voll ausgestattete Küchen und Grillmöglichkeiten im Freien."
         },
@@ -95,9 +95,9 @@ export const de = {
           title: "Highspeed-WLAN",
           description: "Bleiben Sie mit kostenlosem Highspeed-Internet verbunden."
         },
-        bar: {
+        entertainment: {
           title: "Unterhaltungsraum",
-          description: "3D-LED-Infinity-Walkway, Karaoke und Arcade-Spiele."
+          description: "3D-LED-Infinity-Boden, Karaoke und Arcade-Spiele."
         },
         location: {
           title: "Parks & Naturkulisse",
@@ -137,7 +137,7 @@ export const de = {
   },
   gallery: {
     title: "Fotogalerie",
-    subtitle: "Entdecken Sie unser Berg- und Seeparadies in eindrucksvollen Bildern.",
+    subtitle: "Entdecken Sie The Haven at Deer Park in authentischen Aufnahmen von See, Grundstück, Whirlpool und Lounge.",
     filters: {
       all: "Alle",
       exterior: "Außenbereich",
@@ -277,7 +277,7 @@ export const de = {
       },
       amenities: {
         question: "Welche Ausstattung steht vor Ort zur Verfügung?",
-        answer: "Das Anwesen bietet einen Außen-Whirlpool, einen Unterhaltungsraum mit 3D-LED-Walkway, Karaoke und Arcade-Spielen, voll ausgestattete Küchen, Grillplatz, Highspeed-WLAN, Klimaanlage, Waschmöglichkeiten und private Parkplätze. Weitere Details finden Sie auf unserer Ausstattungsseite."
+        answer: "Das Anwesen bietet einen Außen-Whirlpool, einen Unterhaltungsraum mit 3D-LED-Infinity-Boden, Karaoke und Arcade-Spielen, voll ausgestattete Küchen, Grillplatz, Highspeed-WLAN, Klimaanlage, Waschmöglichkeiten und private Parkplätze. Weitere Details finden Sie auf unserer Ausstattungsseite."
       }
     },
     orReachUs: "oder erreichen Sie uns direkt",
@@ -375,7 +375,7 @@ export const de = {
         items: [
           {
             title: "3D-LED-Infinity-Boden",
-            description: "Erleben Sie unseren beeindruckenden 3D-LED-Walkway mit optischer Tiefenillusion."
+            description: "Erleben Sie unseren beeindruckenden 3D-LED-Infinity-Boden mit optischer Tiefenillusion."
           },
           {
             title: "Karaoke-Anlage",

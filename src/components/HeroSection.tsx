@@ -46,7 +46,7 @@ export default function HeroSection() {
         }}
       >
         <img
-          src="/images/d498f649-6033-470a-a475-fa7f12fc5887.png"
+          src="/images/d498f649-6033-470a-a475-fa7f12fc5887.webp"
           alt="The Haven at Deer Park luxury countryside retreat in Vernon, BC"
           fetchPriority="high"
           decoding="async"

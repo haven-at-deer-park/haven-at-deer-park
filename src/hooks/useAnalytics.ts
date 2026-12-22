@@ -509,7 +509,9 @@ export type AirbnbLinkLocation =
   | 'bottom_cta' 
   | 'booking_form' 
   | 'apartment_card'
-  | 'mobile_menu';
+  | 'mobile_menu'
+  | 'footer_cta'
+  | 'tour_chapter';
 
 export type AirbnbSuite = 'entire_place' | '7_person' | '12_person' | 'other';
 

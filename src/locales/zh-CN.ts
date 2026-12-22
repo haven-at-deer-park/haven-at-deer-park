@@ -8,9 +8,9 @@ export const zhCN = {
     bookNow: "立即预订"
   },
   hero: {
-    subtitle: "自然静谧庇护所 & 鹿园度假屋",
+    subtitle: "奥肯那根兰丁 · 不列颠哥伦比亚省弗农市",
     title: "The Haven at Deer Park",
-    description: "在我们的自然庇护所和鹿园度假屋，体验宁静的山湖度假之旅。周边环绕静谧的奥肯那根自然公园、森林绿地与原始风光。",
+    description: "位于弗农市奥肯那根湖畔与鹿园球场旁的 4,000 平方英尺山湖度假屋，配备户外雪松木热水浴缸、Stay+Play 影音娱乐厅、3D LED 无限镜面地板，可接待 7、12 或 20 位宾客。",
     bookStay: "预订住宿",
     exploreApartments: "浏览套房",
     scrollDown: "向下滚动"
@@ -49,7 +49,7 @@ export const zhCN = {
   home: {
     welcome: {
       subtitle: "我们的自然庇护所",
-      title: "奢华山湖度假屋 & 鹿园旅居",
+      title: "奢华奥肯那根山湖度假屋",
       description1: "The Haven at Deer Park 坐落于加拿大不列颠哥伦比亚省奥肯那根山谷弗农市的静谧自然之中，为您提供远离喧嚣的宁静居所。物业紧邻奥肯那根湖西岸，四周环绕自然公园、森林与如画山景。",
       description2: "无论您计划举办疗愈静修、家庭聚会、山地度假，还是单纯放松身心，我们宽敞的套房与特色娱乐设施都能满足您的需求。每间套房均巧妙融合现代舒适体验与自然静谧氛围。",
       learnMore: "了解更多"
@@ -69,7 +69,7 @@ export const zhCN = {
       ]
     },
     featuredApartments: {
-      subtitle: "鹿园度假屋套房",
+      subtitle: "The Haven 套房",
       title: "精选高端住宿",
       description: "探索我们全新翻修的度假屋套房，每间均配备现代舒适设施，并坐拥宁静自然中的迷人山景。",
       viewAll: "查看全部套房"
@@ -79,15 +79,15 @@ export const zhCN = {
       title: "自然中的奢华体验",
       description: "尽享我们卓越的配套设施与独特娱乐空间，创造难忘的美好回忆。",
       features: {
-        beachfront: {
+        lakeViews: {
           title: "湖景与山景",
           description: "尽览奥肯那根湖与周围群山的壮丽风光。"
         },
-        pools: {
+        hotTub: {
           title: "户外热水浴缸",
           description: "雪松木凉亭下的高端户外热水浴缸，配有 LED 氛围灯光。"
         },
-        restaurant: {
+        kitchenBbq: {
           title: "全套厨房与烧烤",
           description: "设施齐全的厨房与户外烧烤设备。"
         },
@@ -95,9 +95,9 @@ export const zhCN = {
           title: "高速 Wi-Fi",
           description: "提供免费高速无线网络，随时保持畅连。"
         },
-        bar: {
+        entertainment: {
           title: "娱乐室",
-          description: "配备 3D LED 无限延伸步道、卡拉 OK 与街机游戏。"
+          description: "配备 3D LED 无限镜面地板、卡拉 OK 与街机游戏。"
         },
         location: {
           title: "自然公园与森林环境",

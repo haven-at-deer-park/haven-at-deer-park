@@ -1,98 +1,97 @@
 'use client';
+
 import { useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { Dumbbell, Coffee, Utensils, Wine, Clock, Car, Plane, Car as CarIcon, MapPin, Waves, Users, Music, BookOpen, Heart, Sparkles } from "lucide-react";
+import {
+  Dumbbell,
+  Coffee,
+  Utensils,
+  Wine,
+  Clock,
+  Plane,
+  Car as CarIcon,
+  MapPin,
+  Sparkles,
+  Users,
+  Music,
+  BookOpen,
+  Heart,
+} from "lucide-react";
 
 export default function Amenities() {
   const { t } = useLanguage();
-  
+
   useEffect(() => {
-    // Scroll to top when component mounts
     window.scrollTo(0, 0);
   }, []);
-  
-  // Helper function to get the appropriate icon for each amenity
+
   const getIcon = (categoryName: string, index: number) => {
     const icons = {
-      wellness: [<Heart key={0} />, <Dumbbell key={1} />, <Sparkles key={2} />, <Users key={3} />],
-      dining: [<Utensils key={0} />, <Coffee key={1} />, <Wine key={2} />, <Clock key={3} />],
-      services: [<Clock key={0} />, <Plane key={1} />, <CarIcon key={2} />, <MapPin key={3} />],
-      entertainment: [<Waves key={0} />, <Users key={1} />, <Music key={2} />, <BookOpen key={3} />]
+      wellness: [<Heart key={0} className="h-5 w-5" />, <Dumbbell key={1} className="h-5 w-5" />, <Sparkles key={2} className="h-5 w-5" />, <Users key={3} className="h-5 w-5" />],
+      dining: [<Utensils key={0} className="h-5 w-5" />, <Coffee key={1} className="h-5 w-5" />, <Wine key={2} className="h-5 w-5" />, <Clock key={3} className="h-5 w-5" />],
+      services: [<Clock key={0} className="h-5 w-5" />, <Plane key={1} className="h-5 w-5" />, <CarIcon key={2} className="h-5 w-5" />, <MapPin key={3} className="h-5 w-5" />],
+      entertainment: [<Sparkles key={0} className="h-5 w-5" />, <Users key={1} className="h-5 w-5" />, <Music key={2} className="h-5 w-5" />, <BookOpen key={3} className="h-5 w-5" />],
     };
-    
-    return icons[categoryName as keyof typeof icons]?.[index] || <Coffee />;
+    return icons[categoryName as keyof typeof icons]?.[index] || <Coffee className="h-5 w-5" />;
   };
-  
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-background text-foreground">
       <Navbar />
-      
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="relative py-16 md:py-20 bg-gradient-to-r from-sea-light to-white dark:from-sea-dark dark:to-background overflow-hidden">
-          <div className="container relative z-10 pt-20">
-            <div className="text-center max-w-3xl mx-auto">
-              <span className="text-sm text-primary font-medium uppercase tracking-wider">
-                The Haven at Deer Park
-              </span>
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mt-2 mb-6">
-                {t.amenitiesPage.title}
-              </h1>
-              <p className="text-muted-foreground">
-                {t.amenitiesPage.subtitle}
-              </p>
-            </div>
-          </div>
-          
-          {/* Decorative elements */}
-          <div className="absolute top-0 right-0 w-1/3 h-full opacity-10">
-            <div className="absolute top-10 right-10 w-64 h-64 rounded-full bg-primary/50 blur-3xl" />
-            <div className="absolute bottom-10 right-40 w-48 h-48 rounded-full bg-sea-light blur-3xl" />
+
+      <main className="flex-1 pt-24">
+        <section className="py-14 md:py-20 border-b border-border/60">
+          <div className="container max-w-4xl text-center">
+            <span className="kicker-pill mb-4">The Haven at Deer Park</span>
+            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl font-bold text-foreground">
+              {t.amenitiesPage.title}
+            </h1>
+            <p className="mt-4 text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto">
+              {t.amenitiesPage.subtitle}
+            </p>
           </div>
         </section>
-        
-        {/* Description Section */}
-        <section className="py-16">
-          <div className="container">
-            <div className="max-w-3xl mx-auto text-center">
-              <p className="text-lg text-muted-foreground">
-                {t.amenitiesPage.description}
-              </p>
-            </div>
+
+        <section className="py-12">
+          <div className="container max-w-3xl text-center">
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+              {t.amenitiesPage.description}
+            </p>
           </div>
         </section>
-        
-        {/* Categories Sections */}
+
         {Object.keys(t.amenitiesPage.categories).map((category, categoryIndex) => {
-          const categoryData = t.amenitiesPage.categories[category as keyof typeof t.amenitiesPage.categories];
+          const categoryData =
+            t.amenitiesPage.categories[category as keyof typeof t.amenitiesPage.categories];
           const isEven = categoryIndex % 2 === 0;
-          
+
           return (
-            <section key={category} className={`py-16 ${isEven ? 'bg-card' : ''}`}>
+            <section
+              key={category}
+              className={isEven ? "py-14 bg-card/55 border-y border-border/60" : "py-14"}
+            >
               <div className="container">
-                <div className="text-center max-w-3xl mx-auto mb-12">
-                  <h2 className="text-3xl font-bold mb-4">
+                <div className="text-center max-w-2xl mx-auto mb-10">
+                  <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-3">
                     {categoryData.title}
                   </h2>
-                  <p className="text-muted-foreground">
+                  <p className="text-sm sm:text-base text-muted-foreground">
                     {categoryData.description}
                   </p>
                 </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
                   {categoryData.items.map((item, index) => (
-                    <div 
-                      key={index} 
-                      className="glass-card p-6 rounded-xl flex flex-col items-center text-center animate-fade-in"
-                      style={{ animationDelay: `${(index + 1) * 100}ms` }}
-                    >
-                      <div className="mb-4 p-3 rounded-full bg-primary/10 text-primary">
+                    <div key={index} className="glass-card p-6 flex flex-col items-start">
+                      <div className="mb-4 p-2.5 rounded-full bg-primary/15 text-primary">
                         {getIcon(category, index)}
                       </div>
-                      <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                      <p className="text-muted-foreground">{item.description}</p>
+                      <h3 className="font-serif text-xl font-bold mb-2">{item.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {item.description}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -100,40 +99,36 @@ export default function Amenities() {
             </section>
           );
         })}
-        
-        {/* Gallery Section */}
+
+        {/* Photo Strip */}
         <section className="py-16">
           <div className="container">
-            <div className="text-center max-w-3xl mx-auto mb-12">
-              <h2 className="text-3xl font-bold mb-4">
-                {t.gallery.title}
-              </h2>
-              <p className="text-muted-foreground">
-                {t.gallery.subtitle}
-              </p>
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <h2 className="font-serif text-3xl sm:text-4xl font-bold mb-3">{t.gallery.title}</h2>
+              <p className="text-sm sm:text-base text-muted-foreground">{t.gallery.subtitle}</p>
             </div>
-            
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
-                "/images/DSC00046hdr.JPG",
-                "/images/DSC00076hdr.JPG",
-                "/images/DSC00086hdr.JPG",
-                "/images/DSC00096hdr.JPG",
-                "/images/DSC00106hdr.JPG",
-                "/images/DSC00116hdr.JPG",
-                "/images/DSC00121hdr.JPG",
-                "/images/DSC00139hdr.JPG",
-              ].map((src, index) => (
-                <div 
-                  key={index} 
-                  className="aspect-square rounded-lg overflow-hidden shadow-md transition-transform hover:scale-105"
+                { src: "/images/DSC00046hdr.webp", alt: "Covered outdoor hot tub" },
+                { src: "/images/DSC00076hdr.webp", alt: "Suite interior living area" },
+                { src: "/images/DSC00086hdr.webp", alt: "Stay+Play Media Lounge" },
+                { src: "/images/DSC00096hdr.webp", alt: "Suite lounge seating" },
+                { src: "/images/DSC00106hdr.webp", alt: "Entertainment space" },
+                { src: "/images/DSC00116hdr.webp", alt: "Vintage vinyl lounge" },
+                { src: "/images/DSC00121hdr.webp", alt: "3D LED Infinity Floor room" },
+                { src: "/images/DSC00139hdr.webp", alt: "Vaulted bunk suite" },
+              ].map((img) => (
+                <div
+                  key={img.src}
+                  className="aspect-[4/3] rounded-xl overflow-hidden border border-border bg-[#0B1410]"
                 >
-                  <img 
-                    src={src}
-                    alt={`Property amenity ${index + 1}`}
+                  <img
+                    src={img.src}
+                    alt={img.alt}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
                   />
                 </div>
               ))}
@@ -141,7 +136,7 @@ export default function Amenities() {
           </div>
         </section>
       </main>
-      
+
       <Footer />
     </div>
   );

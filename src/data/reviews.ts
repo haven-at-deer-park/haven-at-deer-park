@@ -182,7 +182,7 @@ export const airbnbReviews: AirbnbReview[] = [
     date: "July 2025",
     rating: 5,
     suite: "Entire Place",
-    avatar: "/images/jennifer-review.png",
+    avatar: "/images/jennifer-review.webp",
     content: "Lance's place was the perfect spot to host our families while attending a nearby family reunion. It had the right amount of space where we all had our own place to relax, but so many options/activities to keep our kids busy and entertained. They went above and beyond to make every room welcoming. We all had a wonderful time and would definitely stay again!"
   },
   {
@@ -201,7 +201,7 @@ export const airbnbReviews: AirbnbReview[] = [
     date: "July 2025",
     rating: 5,
     suite: "Entire Place",
-    avatar: "/images/katherine-review.png",
+    avatar: "/images/katherine-review.webp",
     content: "We had a great stay. The place was as pictured, with enough room for our big group, especially thanks to additional, comfortable cots. It was also clean and quiet, both in terms of the serene setting and sound proofing within the house. The beds were very comfortable and there were tons of quality towels. The kitchen was well equipped and it was great to be able to do karaoke and arcade games as well as play pickle ball or corn hole or chill in the hot tub. The host was also very responsive. All around, just fantastic. We would recommend it for large groups."
   },
   {
@@ -292,7 +292,7 @@ export const airbnbReviews: AirbnbReview[] = [
     date: "July 2024",
     rating: 5,
     suite: "Entire Place",
-    avatar: "/images/ruby-review.png",
+    avatar: "/images/ruby-review.webp",
     content: "Lance was a very kind and responsive host. We were a group of four families from age 4 to age 76, and this place offered lots of flexibility for making everyone comfortable. Lots to do in the area: beach water slides, ranch, farm/petting zoo, beach, playgrounds, pickleball/tennis. On site BBQ and picnic are was great. Very dog friendly. AC in the rooms was nice."
   },
   {
@@ -428,7 +428,7 @@ export const airbnbReviews: AirbnbReview[] = [
     date: "August 2025",
     rating: 5,
     suite: "Entire Place",
-    avatar: "/images/ashwinder-review.png",
+    avatar: "/images/ashwinder-review.webp",
     content: "The hosts were responsive and area around the Airbnb is beautiful. A rare listing on Airbnb that can comfortably accommodate large groups planning to visit Vernon and the surrounding areas."
   },
   {
@@ -494,7 +494,7 @@ export const airbnbReviews: AirbnbReview[] = [
     date: "April 2026",
     rating: 5,
     suite: "7-Person Suite",
-    content: "We had an amazing month-long stay here and couldn't be happier with the experience. The place was exactly as described—clean, comfortable, and well-maintained, with everything we needed for a long stay. It truly felt like a home away from home for my whole family. What stood out the most was the host's hospitality. They were incredibly accommodating, responsive, and thoughtful throughout our entire stay, always making sure we were comfortable and had everything we needed. Hosting a full family for an extended period isn't easy, but they handled it so smoothly. The location was also perfect—convenient, quiet, and close to everything we needed. Overall, this stay exceeded our expectations, and we're very grateful for such a positive experience. We would absolutely stay here again and highly recommend it to anyone, especially families looking for a longer, comfortable stay."
+    content: "We had an amazing month-long stay here and couldn't be happier with the experience. The place was exactly as described, clean, comfortable, and well-maintained, with everything we needed for a long stay. It truly felt like a home away from home for my whole family. What stood out the most was the host's hospitality. They were incredibly accommodating, responsive, and thoughtful throughout our entire stay, always making sure we were comfortable and had everything we needed. Hosting a full family for an extended period isn't easy, but they handled it so smoothly. The location was also perfect, convenient, quiet, and close to everything we needed. Overall, this stay exceeded our expectations, and we're very grateful for such a positive experience. We would absolutely stay here again and highly recommend it to anyone, especially families looking for a longer, comfortable stay."
   },
   {
     id: 54,
@@ -658,7 +658,7 @@ export const airbnbReviews: AirbnbReview[] = [
     date: "December 2024",
     rating: 5,
     suite: "12-Person Suite",
-    content: "Our stay here was absolutely fantastic! The place was spotless, cozy, and had everything we needed for a relaxing getaway. The highlight for us was definitely the amazing hot tub—it was clean, perfectly maintained, and the ideal way to unwind after a long day. The hosts went above and beyond to make sure our stay was perfect. Their thoughtful communication and attention to detail made us feel so welcomed and cared for. It's clear they truly care about their guests' experience. We can't recommend this place enough and would absolutely love to stay here again. Thank you for creating such a wonderful space for us to enjoy!"
+    content: "Our stay here was absolutely fantastic! The place was spotless, cozy, and had everything we needed for a relaxing getaway. The highlight for us was definitely the amazing hot tub, it was clean, perfectly maintained, and the ideal way to unwind after a long day. The hosts went above and beyond to make sure our stay was perfect. Their thoughtful communication and attention to detail made us feel so welcomed and cared for. It's clear they truly care about their guests' experience. We can't recommend this place enough and would absolutely love to stay here again. Thank you for creating such a wonderful space for us to enjoy!"
   },
   {
     id: 72,

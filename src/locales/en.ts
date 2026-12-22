@@ -8,9 +8,9 @@ export const en = {
     bookNow: "Book Now"
   },
   hero: {
-    subtitle: "OUR HAVEN NATURE SANCTUARY & DEERPARK LODGE",
+    subtitle: "OKANAGAN LANDING · VERNON, BRITISH COLUMBIA",
     title: "The Haven at Deer Park",
-    description: "Experience a peaceful mountain lake escape at our haven nature sanctuary and premier Deerpark lodge. Surrounded by serene Okanagan haven parks, tranquil forest acreage, and pristine wilderness.",
+    description: "A 4,000 sq ft mountain and lake retreat steps from Okanagan Lake and Deer Park courts, featuring a covered cedar hot tub, Stay+Play Media Lounge, 3D LED Infinity Floor, and flexible suites for 7, 12, or 20 guests.",
     bookStay: "Book Your Stay",
     exploreApartments: "Explore Suites",
     scrollDown: "Scroll Down"
@@ -43,15 +43,15 @@ export const en = {
   },
   notFound: {
     title: "Page Not Found",
-    description: "We couldn't find the page you were looking for. Perhaps you took a wrong turn in paradise?",
+    description: "We couldn't find the page you were looking for. Head back to explore our Vernon, BC mountain and lake retreat.",
     returnHome: "Return Home"
   },
   home: {
     welcome: {
       subtitle: "Our Haven Nature Sanctuary",
-      title: "Luxury Mountain Lake Retreat & Deerpark Lodge",
-      description1: "Located amidst the serene natural beauty of Vernon in British Columbia's Okanagan Valley, The Haven at Deer Park offers a tranquil escape from everyday life. As our haven nature sanctuary and premier Deerpark lodge, this retreat property is nestled near the western shores of Okanagan Lake, surrounded by protected haven parks, pristine forests, and picturesque mountain vistas.",
-      description2: "Whether you're seeking wellness retreats, family reunions, outdoor mountain lodge getaways, or peaceful relaxation, our spacious accommodations and unique amenities cater to every need. Each suite in our Deerpark lodge is thoughtfully designed to provide modern comfort while immersed in nature's tranquility.",
+      title: "Luxury Okanagan Mountain & Lake Retreat",
+      description1: "Located amidst the serene natural beauty of Vernon in British Columbia's Okanagan Valley, The Haven at Deer Park offers a tranquil escape from everyday life. Nestled near the western shores of Okanagan Lake at 9194 Tronson Road, The Haven at Deer Park sits beside Deer Park tennis and pickleball courts, surrounded by quiet trees and panoramic mountain vistas.",
+      description2: "Whether you're seeking wellness retreats, family reunions, outdoor mountain lodge getaways, or peaceful relaxation, our spacious accommodations and unique amenities cater to every need. Each suite at The Haven at Deer Park is thoughtfully designed to bring together modern comfort, group gathering spaces, and Okanagan tranquility.",
       learnMore: "Learn More"
     },
     booking: {
@@ -61,7 +61,7 @@ export const en = {
       benefits: ["Instant confirmation", "Family-run hospitality", "Flexible group arrangements", "Modern amenities in nature", "Fully permitted and insured", "Superhost Status with a history in hospitality", "Transportation Services for up to 20 people available"]
     },
     featuredApartments: {
-      subtitle: "Deerpark Lodge Suites",
+      subtitle: "The Haven Suites",
       title: "Premium Accommodations",
       description: "Discover our newly renovated lodge suites, each offering modern comfort and luxury amenities with stunning mountain views in our peaceful nature sanctuary.",
       viewAll: "View All Suites"
@@ -71,15 +71,15 @@ export const en = {
       title: "Luxury in Nature",
       description: "Enjoy our exceptional facilities and unique entertainment options designed to create unforgettable memories.",
       features: {
-        beachfront: {
+        lakeViews: {
           title: "Lake & Mountain Views",
           description: "Stunning vistas of Okanagan Lake and surrounding mountains."
         },
-        pools: {
+        hotTub: {
           title: "Outdoor Hot Tub",
           description: "Premium hot tub under cedar pergola with LED mood lighting."
         },
-        restaurant: {
+        kitchenBbq: {
           title: "Full Kitchen & BBQ",
           description: "Fully equipped kitchens and outdoor barbecue facilities."
         },
@@ -87,9 +87,9 @@ export const en = {
           title: "High-Speed Wi-Fi",
           description: "Stay connected with complimentary high-speed internet."
         },
-        bar: {
+        entertainment: {
           title: "Entertainment Room",
-          description: "3D LED infinity walkway, karaoke, and arcade games."
+          description: "3D LED Infinity Floor, 4-mic karaoke, and classic arcade cabinets."
         },
         location: {
           title: "Haven Parks & Nature Setting",
@@ -129,7 +129,7 @@ export const en = {
   },
   gallery: {
     title: "Photo Gallery",
-    subtitle: "Explore our seaside paradise through captivating imagery.",
+    subtitle: "Explore The Haven at Deer Park through authentic photography of the lake, grounds, hot tub, suites, and entertainment lounge.",
     filters: {
       all: "All",
       exterior: "Exterior",
@@ -269,7 +269,7 @@ export const en = {
       },
       amenities: {
         question: "What amenities are available at the property?",
-        answer: "Our property features an outdoor hot tub, entertainment room with 3D LED walkway, karaoke and arcade games, full kitchens, BBQ facilities, high-speed Wi-Fi, climate control, laundry facilities, and private parking. Visit our Amenities page for complete details."
+        answer: "Our property features an outdoor hot tub, entertainment room with 3D LED Infinity Floor, karaoke and arcade games, full kitchens, BBQ facilities, high-speed Wi-Fi, climate control, laundry facilities, and private parking. Visit our Amenities page for complete details."
       }
     },
     orReachUs: "or reach us directly",
@@ -367,7 +367,7 @@ export const en = {
         items: [
           {
             title: "3D LED Infinity Floor",
-            description: "Experience our amazing 3D LED walkway that creates an optical illusion of endless depth."
+            description: "Step onto our glowing 3D LED Infinity Floor with optical depth lighting and arcade nostalgia."
           },
           {
             title: "Karaoke System",

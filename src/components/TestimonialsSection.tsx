@@ -12,7 +12,7 @@ type SuiteFilter = "All" | ReviewSuite;
 function ReviewerAvatar({ name, avatar }: { name: string; avatar?: string }) {
   if (avatar) {
     return (
-      <div className="rounded-full overflow-hidden w-16 h-16 sm:w-20 sm:h-20 mb-3 border-2 border-primary shrink-0">
+      <div className="rounded-full overflow-hidden w-14 h-14 mb-3 border border-primary/60 shrink-0">
         <img
           src={avatar}
           alt={name}
@@ -32,7 +32,7 @@ function ReviewerAvatar({ name, avatar }: { name: string; avatar?: string }) {
     .toUpperCase();
 
   return (
-    <div className="rounded-full w-16 h-16 sm:w-20 sm:h-20 mb-3 border-2 border-primary bg-primary/10 text-primary font-bold text-xl flex items-center justify-center shrink-0">
+    <div className="rounded-full w-14 h-14 mb-3 border border-primary/50 bg-primary/10 text-primary font-serif font-bold text-lg flex items-center justify-center shrink-0">
       {initials}
     </div>
   );
@@ -45,14 +45,15 @@ export default function TestimonialsSection() {
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [showAllReviews, setShowAllReviews] = useState(false);
 
-  const suiteCounts = useMemo(() => {
-    return {
+  const suiteCounts = useMemo(
+    () => ({
       All: airbnbReviews.length,
       "Entire Place": airbnbReviews.filter((r) => r.suite === "Entire Place").length,
       "7-Person Suite": airbnbReviews.filter((r) => r.suite === "7-Person Suite").length,
       "12-Person Suite": airbnbReviews.filter((r) => r.suite === "12-Person Suite").length,
-    };
-  }, []);
+    }),
+    []
+  );
 
   const filteredReviews = useMemo(() => {
     if (selectedSuite === "All") return airbnbReviews;
@@ -67,27 +68,17 @@ export default function TestimonialsSection() {
     setActiveIndex(0);
   };
 
-  const nextTestimonial = () => {
-    setActiveIndex((prev) => (prev + 1) % filteredReviews.length);
-  };
-
-  const prevTestimonial = () => {
+  const nextTestimonial = () => setActiveIndex((prev) => (prev + 1) % filteredReviews.length);
+  const prevTestimonial = () =>
     setActiveIndex((prev) => (prev - 1 + filteredReviews.length) % filteredReviews.length);
-  };
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStartX(e.touches[0].clientX);
-  };
-
+  const handleTouchStart = (e: React.TouchEvent) => setTouchStartX(e.touches[0].clientX);
   const handleTouchEnd = (e: React.TouchEvent) => {
     if (touchStartX === null) return;
     const diff = touchStartX - e.changedTouches[0].clientX;
     if (Math.abs(diff) > 40) {
-      if (diff > 0) {
-        nextTestimonial();
-      } else {
-        prevTestimonial();
-      }
+      if (diff > 0) nextTestimonial();
+      else prevTestimonial();
     }
     setTouchStartX(null);
   };
@@ -108,36 +99,36 @@ export default function TestimonialsSection() {
   ];
 
   return (
-    <section className="section bg-muted py-16 md:py-20 overflow-hidden">
+    <section className="section bg-card/55 border-y border-border/60 overflow-hidden">
       <div className="container">
-        <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10 animate-fade-in">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-4">
-            <div className="flex items-center">
+        <div className="text-center max-w-3xl mx-auto mb-10">
+          <div className="kicker-pill mb-4">
+            <span className="inline-flex items-center gap-0.5">
               {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
+                <Star key={i} className="h-3 w-3 fill-primary text-primary" />
               ))}
-            </div>
-            <span>{airbnbReviews.length} Five-Star Airbnb Reviews</span>
+            </span>
+            <span>{airbnbReviews.length} Verified Airbnb Reviews</span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+          <h2 className="font-serif text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
             {t.testimonials.title}
           </h2>
-          <p className="text-muted-foreground">
+          <p className="text-muted-foreground text-sm sm:text-base">
             {t.testimonials.description}
           </p>
         </div>
 
-        {/* Suite Filter Pills */}
         <div className="flex flex-wrap justify-center gap-2 mb-8">
           {filterOptions.map((suite) => (
             <button
               key={suite}
+              type="button"
               onClick={() => handleSuiteChange(suite)}
               className={cn(
-                "px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-colors border",
+                "px-4 py-2 rounded-full text-xs font-medium transition-colors border",
                 selectedSuite === suite
-                  ? "bg-primary text-primary-foreground border-primary shadow-sm"
-                  : "bg-card text-muted-foreground border-border hover:text-foreground hover:border-primary/40"
+                  ? "bg-primary text-primary-foreground border-primary"
+                  : "bg-secondary/50 text-muted-foreground border-border hover:text-foreground hover:border-primary/40"
               )}
             >
               {suite} ({suiteCounts[suite]})
@@ -145,38 +136,34 @@ export default function TestimonialsSection() {
           ))}
         </div>
 
-        {/* Featured Carousel */}
         {activeReview && (
           <div className="relative max-w-4xl mx-auto">
             <div
-              className="glass-card p-6 sm:p-8 md:p-10 transition-all duration-300"
+              className="glass-card p-6 sm:p-10"
               onTouchStart={handleTouchStart}
               onTouchEnd={handleTouchEnd}
             >
-              <div className="flex flex-col md:flex-row gap-4 sm:gap-6 items-center md:items-start">
-                <div className="flex flex-col items-center md:items-start shrink-0 md:w-44">
+              <div className="flex flex-col md:flex-row gap-6 items-center md:items-start">
+                <div className="flex flex-col items-center md:items-start shrink-0 md:w-48">
                   <ReviewerAvatar name={activeReview.name} avatar={activeReview.avatar} />
-                  <div className="flex mb-2">
+                  <div className="flex mb-2 gap-0.5">
                     {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className="h-4 w-4 fill-primary text-primary"
-                      />
+                      <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
                     ))}
                   </div>
-                  <h4 className="text-lg font-semibold text-center md:text-left">
+                  <h3 className="font-serif text-xl font-bold text-center md:text-left">
                     {activeReview.name}
-                  </h4>
-                  <p className="text-sm text-muted-foreground text-center md:text-left">
+                  </h3>
+                  <p className="text-xs text-muted-foreground text-center md:text-left">
                     {activeReview.location}
                   </p>
-                  <p className="text-xs text-muted-foreground mt-1 text-center md:text-left">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-primary mt-1.5 text-center md:text-left">
                     {activeReview.date} · {activeReview.suite}
                   </p>
                 </div>
 
                 <div className="flex-1 flex items-center">
-                  <blockquote className="italic text-sm sm:text-base leading-relaxed text-muted-foreground text-center md:text-left">
+                  <blockquote className="font-serif text-lg sm:text-xl italic leading-relaxed text-foreground/90 text-center md:text-left">
                     &ldquo;{activeReview.content}&rdquo;
                   </blockquote>
                 </div>
@@ -185,34 +172,33 @@ export default function TestimonialsSection() {
 
             <div className="flex items-center justify-between mt-6">
               <button
+                type="button"
                 onClick={prevTestimonial}
-                className="p-2.5 sm:p-2 rounded-full bg-card hover:bg-muted border border-border transition-colors"
+                className="p-2.5 rounded-full bg-secondary hover:bg-accent border border-border transition-colors"
                 aria-label="Previous testimonial"
               >
-                <ChevronLeft className="h-5 w-5" />
+                <ChevronLeft className="h-4 w-4" />
               </button>
-
-              <span className="text-sm font-medium text-muted-foreground">
+              <span className="font-mono text-xs text-muted-foreground">
                 {safeIndex + 1} / {filteredReviews.length}
               </span>
-
               <button
+                type="button"
                 onClick={nextTestimonial}
-                className="p-2.5 sm:p-2 rounded-full bg-card hover:bg-muted border border-border transition-colors"
+                className="p-2.5 rounded-full bg-secondary hover:bg-accent border border-border transition-colors"
                 aria-label="Next testimonial"
               >
-                <ChevronRight className="h-5 w-5" />
+                <ChevronRight className="h-4 w-4" />
               </button>
             </div>
           </div>
         )}
 
-        {/* Toggle All Reviews Grid */}
         <div className="text-center mt-8">
           <Button
             variant="outline"
             onClick={() => setShowAllReviews((prev) => !prev)}
-            className="rounded-full px-6"
+            className="rounded-full px-6 border-border hover:border-primary/50"
           >
             {showAllReviews ? (
               <>
@@ -220,18 +206,19 @@ export default function TestimonialsSection() {
               </>
             ) : (
               <>
-                View All {filteredReviews.length} Five-Star Reviews <ChevronDown className="ml-2 h-4 w-4" />
+                View All {filteredReviews.length} Five-Star Reviews{" "}
+                <ChevronDown className="ml-2 h-4 w-4" />
               </>
             )}
           </Button>
         </div>
 
         {showAllReviews && (
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 animate-fade-in">
+          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {filteredReviews.map((review) => (
               <article
                 key={review.id}
-                className="glass-card p-5 rounded-xl flex flex-col justify-between gap-4"
+                className="rounded-2xl border border-border bg-card p-5 flex flex-col justify-between gap-4"
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-3">
@@ -240,7 +227,7 @@ export default function TestimonialsSection() {
                         <Star key={i} className="h-3.5 w-3.5 fill-primary text-primary" />
                       ))}
                     </div>
-                    <span className="text-xs px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-medium">
+                    <span className="font-mono text-[10px] px-2.5 py-0.5 rounded-full bg-primary/10 text-primary">
                       {review.suite}
                     </span>
                   </div>
@@ -254,7 +241,9 @@ export default function TestimonialsSection() {
                     <p className="font-semibold text-sm text-foreground">{review.name}</p>
                     <p className="text-muted-foreground">{review.location}</p>
                   </div>
-                  <span className="text-muted-foreground shrink-0">{review.date}</span>
+                  <span className="font-mono text-[10px] text-muted-foreground shrink-0">
+                    {review.date}
+                  </span>
                 </div>
               </article>
             ))}

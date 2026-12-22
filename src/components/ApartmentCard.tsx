@@ -1,12 +1,8 @@
 'use client';
 
-import { useState } from "react";
-import Link from "next/link";
-import { Users, Maximize, MapPin, Bath, Coffee, Wifi } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { Users, Maximize, MapPin, ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { trackAirbnbClick, getSuiteFromUrl, type AirbnbSuite } from "@/hooks/useAnalytics";
+import { trackAirbnbClick, getSuiteFromUrl } from "@/hooks/useAnalytics";
 
 export interface ApartmentProps {
   id: string;
@@ -23,112 +19,100 @@ export interface ApartmentProps {
 
 export default function ApartmentCard({ apartment }: { apartment: ApartmentProps }) {
   const { t, language } = useLanguage();
-  const [isHovered, setIsHovered] = useState(false);
-  
-  // Use translated name and description if available
+
   const descriptions = t.apartmentDescriptions as Record<string, { name: string; description: string }>;
-  const translatedName = language !== 'en' && descriptions[apartment.id]?.name 
-    ? descriptions[apartment.id].name 
-    : apartment.name;
-    
-  const translatedDescription = language !== 'en' && descriptions[apartment.id]?.description 
-    ? descriptions[apartment.id].description 
-    : apartment.description;
+  const translatedName =
+    language !== "en" && descriptions[apartment.id]?.name
+      ? descriptions[apartment.id].name
+      : apartment.name;
+
+  const translatedDescription =
+    language !== "en" && descriptions[apartment.id]?.description
+      ? descriptions[apartment.id].description
+      : apartment.description;
 
   const handleCardClick = () => {
     if (apartment.externalLink) {
-      const suite = getSuiteFromUrl(apartment.externalLink);
       trackAirbnbClick({
         linkUrl: apartment.externalLink,
-        linkLocation: 'apartment_card',
-        suite,
+        linkLocation: "apartment_card",
+        suite: getSuiteFromUrl(apartment.externalLink),
         linkLabel: `${translatedName} - ${t.apartments.filters.viewDetails}`,
       });
     }
   };
-  
+
   return (
-    <div 
-      className="rounded-xl overflow-hidden shadow-lg transition-all duration-500 hover:shadow-xl bg-card group"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-    >
-      <div className="relative overflow-hidden h-60 sm:h-64">
-        <img 
-          src={apartment.image} 
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-lg transition-all duration-300 hover:border-primary/50 hover:shadow-2xl">
+      <div className="relative h-64 overflow-hidden bg-[#0B1410]">
+        <img
+          src={apartment.image}
           alt={translatedName}
           loading="lazy"
           decoding="async"
-          className={cn(
-            "w-full h-full object-cover transition-transform duration-700",
-            isHovered ? "scale-110" : "scale-100"
-          )}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60 flex items-end p-6">
-          <div>
-            <h3 className="text-white text-xl font-bold mb-1">{translatedName}</h3>
-            <div className="flex items-center text-white/80 text-sm mb-2">
-              <MapPin className="h-4 w-4 mr-1" />
-              <span>{apartment.location}</span>
-            </div>
-            <div className="flex items-center space-x-3 text-white">
-              <div className="flex items-center">
-                <Users className="h-4 w-4 mr-1" />
-                <span>{apartment.capacity} {apartment.capacity === 1 ? 
-                  t.apartments.filters.guests : t.apartments.filters.guests}</span>
-              </div>
-              <div className="flex items-center">
-                <Maximize className="h-4 w-4 mr-1" />
-                <span>{apartment.size} sqft</span>
-              </div>
-            </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0B1410]/90 via-[#0B1410]/20 to-transparent" />
+        <div className="absolute top-4 left-4">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#C8B273]/45 bg-[#0B1410]/75 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#DFCA8B] backdrop-blur-md">
+            <MapPin className="h-3 w-3" />
+            {apartment.location}
+          </span>
+        </div>
+        <div className="absolute bottom-4 left-5 right-5 text-[#FAF7F2]">
+          <h3 className="font-serif text-2xl font-bold leading-tight">{translatedName}</h3>
+          <div className="mt-1.5 flex items-center gap-4 text-xs text-[#FAF7F2]/85">
+            <span className="inline-flex items-center gap-1">
+              <Users className="h-3.5 w-3.5 text-[#DFCA8B]" />
+              Up to {apartment.capacity} {t.apartments.filters.guests}
+            </span>
+            <span className="inline-flex items-center gap-1">
+              <Maximize className="h-3.5 w-3.5 text-[#DFCA8B]" />
+              {apartment.size.toLocaleString()} sq ft
+            </span>
           </div>
         </div>
       </div>
-      
-      <div className="p-6 space-y-4">
-        <p className="text-muted-foreground line-clamp-2">{translatedDescription}</p>
-        
-        <div className="flex flex-wrap gap-2">
-          {apartment.features.slice(0, 3).map((feature, index) => (
-            <div 
-              key={index} 
-              className="flex items-center text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full"
+
+      <div className="flex flex-1 flex-col p-6">
+        <p className="text-sm text-muted-foreground leading-relaxed line-clamp-3">
+          {translatedDescription}
+        </p>
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {apartment.features.slice(0, 4).map((feature) => (
+            <span
+              key={feature}
+              className="rounded-full border border-border/80 bg-secondary/60 px-2.5 py-1 text-[11px] font-medium text-foreground/85"
             >
-              {feature === "Bathroom" && <Bath className="h-3.5 w-3.5 mr-1" />}
-              {feature === "Kitchen" && <Coffee className="h-3.5 w-3.5 mr-1" />}
-              {feature === "Wi-Fi" && <Wifi className="h-3.5 w-3.5 mr-1" />}
-              <span>{feature}</span>
-            </div>
+              {feature}
+            </span>
           ))}
-          {apartment.features.length > 3 && (
-            <div className="text-sm text-muted-foreground bg-muted px-3 py-1 rounded-full">
-              +{apartment.features.length - 3} {t.apartments.filters.more}
-            </div>
+          {apartment.features.length > 4 && (
+            <span className="rounded-full border border-border/60 px-2.5 py-1 text-[11px] text-muted-foreground">
+              +{apartment.features.length - 4} {t.apartments.filters.more}
+            </span>
           )}
         </div>
-        
-        <div className="flex items-end justify-end pt-2">
-          {apartment.externalLink ? (
-            <Button asChild className="btn-primary w-full sm:w-auto">
-              <a 
-                href={apartment.externalLink} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                onClick={handleCardClick}
-                data-analytics-location="apartment_card"
-                data-suite={getSuiteFromUrl(apartment.externalLink)}
-              >
-                {t.apartments.filters.viewDetails}
-              </a>
-            </Button>
-          ) : (
-            <Button asChild className="btn-primary w-full sm:w-auto">
-              <Link href={`/apartments/${apartment.id}`}>{t.apartments.filters.viewDetails}</Link>
-            </Button>
-          )}
+
+        <div className="mt-6 pt-4 border-t border-border/60 flex items-center justify-between gap-3">
+          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
+            Live rates on Airbnb
+          </span>
+          <a
+            href={apartment.externalLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleCardClick}
+            data-analytics-location="apartment_card"
+            data-suite={getSuiteFromUrl(apartment.externalLink || "")}
+            className="btn-primary inline-flex items-center gap-1.5 text-xs px-4 py-2"
+          >
+            {t.apartments.filters.viewDetails}
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
-    </div>
+    </article>
   );
 }

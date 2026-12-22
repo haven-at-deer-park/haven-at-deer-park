@@ -8,9 +8,9 @@ export const zhTW = {
     bookNow: "立即預訂"
   },
   hero: {
-    subtitle: "自然靜謐庇護所 & 鹿園度假屋",
+    subtitle: "奧肯那根蘭丁 · 卑詩省弗農市",
     title: "The Haven at Deer Park",
-    description: "在我們的自然庇護所與鹿園度假屋，體驗寧靜的山湖假期。周邊環繞靜謐的奧肯那根自然公園、森林綠地與原始風光。",
+    description: "位於弗農市奧肯那根湖畔與鹿園球場旁的 4,000 平方英尺山湖度假屋，配備戶外雪松木熱水浴缸、Stay+Play 影音娛樂廳、3D LED 無限鏡面地板，可接待 7、12 或 20 位賓客。",
     bookStay: "預訂住宿",
     exploreApartments: "探索套房",
     scrollDown: "向下捲動"
@@ -49,7 +49,7 @@ export const zhTW = {
   home: {
     welcome: {
       subtitle: "我們的自然庇護所",
-      title: "奢華山湖度假屋 & 鹿園旅宿",
+      title: "奢華奧肯那根山湖度假屋",
       description1: "The Haven at Deer Park 坐落於加拿大卑詩省奧肯那根山谷弗農市的靜謐自然之中，為您提供遠離塵囂的寧靜居所。物業緊鄰奧肯那根湖西岸，四周環繞自然公園、原始森林與如畫山景。",
       description2: "無論您規劃療癒靜修、家族聚會、山林度假或單純放鬆身心，我們寬敞的套房與獨特娛樂設施都能滿足每項需求。每間套房皆巧妙融合現代舒適體驗與自然靜謐氛圍。",
       learnMore: "了解更多"
@@ -69,7 +69,7 @@ export const zhTW = {
       ]
     },
     featuredApartments: {
-      subtitle: "鹿園度假屋套房",
+      subtitle: "The Haven 套房",
       title: "精選高端住宿",
       description: "探索我們全新翻修的度假屋套房，每間皆配備現代舒適設施，並坐擁寧靜自然中的迷人山景。",
       viewAll: "查看所有套房"
@@ -79,15 +79,15 @@ export const zhTW = {
       title: "自然中的奢華體驗",
       description: "盡享我們卓越的配套設施與獨特娛樂空間，締造難忘的美好回憶。",
       features: {
-        beachfront: {
+        lakeViews: {
           title: "湖景與山景",
           description: "飽覽奧肯那根湖與周圍群山的壯麗景致。"
         },
-        pools: {
+        hotTub: {
           title: "戶外熱水按摩池",
           description: "雪松木涼亭下的高端戶外熱水按摩池，配有 LED 氛圍燈光。"
         },
-        restaurant: {
+        kitchenBbq: {
           title: "全套廚房與烤肉設施",
           description: "設備齊全的廚房與戶外烤肉空間。"
         },
@@ -95,9 +95,9 @@ export const zhTW = {
           title: "高速 Wi-Fi",
           description: "提供免費高速無線網路，隨時保持連線。"
         },
-        bar: {
+        entertainment: {
           title: "娛樂室",
-          description: "配備 3D LED 無限延伸步道、卡拉 OK 與復古街機遊戲。"
+          description: "配備 3D LED 無限鏡面地板、卡拉 OK 與復古街機遊戲。"
         },
         location: {
           title: "自然公園與森林環境",

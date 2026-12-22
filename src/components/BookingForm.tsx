@@ -1,181 +1,86 @@
 'use client';
 
-import { useState } from "react";
-import { Check, CalendarIcon, Users } from "lucide-react";
-import { format } from "date-fns";
-import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
+import { Users, Maximize, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { suites } from "@/data/suites";
 import { useLanguage } from "@/contexts/LanguageContext";
-import { trackAirbnbClick } from "@/hooks/useAnalytics";
+import { trackAirbnbClick, getSuiteFromUrl } from "@/hooks/useAnalytics";
 
 export default function BookingForm() {
   const { t } = useLanguage();
-  const [startDate, setStartDate] = useState<Date>();
-  const [endDate, setEndDate] = useState<Date>();
-  const [adults, setAdults] = useState("2");
-  const [children, setChildren] = useState("0");
-  const [submitted, setSubmitted] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-    
-    // Reset form after 3 seconds
-    setTimeout(() => {
-      setSubmitted(false);
-    }, 3000);
-  };
-
-  const handleBookingClick = () => {
+  const handleSuiteClick = (url: string, label: string) => {
     trackAirbnbClick({
-      linkUrl: 'https://www.airbnb.com/l/ZiLcS9MN',
-      linkLocation: 'booking_form',
-      suite: 'entire_place',
-      linkLabel: t.bookingForm.checkAvailability,
+      linkUrl: url,
+      linkLocation: "booking_form",
+      suite: getSuiteFromUrl(url),
+      linkLabel: label,
     });
   };
 
   return (
-    <form 
-      onSubmit={handleSubmit} 
-      className="glass-card p-6 space-y-6 animate-fade-in [animation-delay:200ms]"
-    >
-      <h3 className="text-2xl font-bold text-center mb-6">{t.bookingForm.title}</h3>
-      
-      <div className="space-y-4">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Check-in Date */}
-          <div className="space-y-2">
-            <label htmlFor="check-in" className="block text-sm font-medium">
-              {t.bookingForm.checkIn}
-            </label>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  id="check-in"
-                  variant="outline"
-                  className={cn(
-                    "w-full justify-start text-left font-normal",
-                    !startDate && "text-muted-foreground"
-                  )}
-                >
-                  <CalendarIcon className="mr-2 h-4 w-4" />
-                  {startDate ? format(startDate, "PPP") : <span>{t.bookingForm.selectDate}</span>}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto max-w-[calc(100vw-2rem)] p-0" align="start">
-                <Calendar
-                  mode="single"
-                  selected={startDate}
-                  onSelect={setStartDate}
-                  initialFocus
-                  disabled={(date) => date < new Date()}
-                  className="pointer-events-auto"
-                />
-              </PopoverContent>
-            </Popover>
-          </div>
-          
-          {/* Check-out Date */}
-          <div className="space-y-2">
-            <label htmlFor="check-out" className="block text-sm font-medium">
-              {t.bookingForm.checkOut}
-            </label>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  id="check-out"
-                  variant="outline"
-                  className={cn(
-                    "w-full justify-start text-left font-normal",
-                    !endDate && "text-muted-foreground"
-                  )}
-                >
-                  <CalendarIcon className="mr-2 h-4 w-4" />
-                  {endDate ? format(endDate, "PPP") : <span>{t.bookingForm.selectDate}</span>}
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto max-w-[calc(100vw-2rem)] p-0" align="start">
-                <Calendar
-                  mode="single"
-                  selected={endDate}
-                  onSelect={setEndDate}
-                  initialFocus
-                  disabled={(date) => date < (startDate || new Date())}
-                  className="pointer-events-auto"
-                />
-              </PopoverContent>
-            </Popover>
-          </div>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Adults */}
-          <div className="space-y-2">
-            <label htmlFor="adults" className="block text-sm font-medium">
-              {t.bookingForm.adults}
-            </label>
-            <Select value={adults} onValueChange={setAdults}>
-              <SelectTrigger id="adults" className="w-full">
-                <SelectValue placeholder="Select" />
-              </SelectTrigger>
-              <SelectContent>
-                {[1, 2, 3, 4, 5, 6].map((num) => (
-                  <SelectItem key={num} value={num.toString()}>
-                    {num} {num === 1 ? t.bookingForm.adult : t.bookingForm.adults}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          
-          {/* Children */}
-          <div className="space-y-2">
-            <label htmlFor="children" className="block text-sm font-medium">
-              {t.bookingForm.children}
-            </label>
-            <Select value={children} onValueChange={setChildren}>
-              <SelectTrigger id="children" className="w-full">
-                <SelectValue placeholder="Select" />
-              </SelectTrigger>
-              <SelectContent>
-                {[0, 1, 2, 3, 4].map((num) => (
-                  <SelectItem key={num} value={num.toString()}>
-                    {num} {num === 1 ? t.bookingForm.child : t.bookingForm.children}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-        </div>
+    <div className="glass-card p-6 sm:p-8 space-y-5">
+      <div>
+        <span className="kicker-pill mb-3">Live Airbnb Availability</span>
+        <h3 className="font-serif text-2xl sm:text-3xl font-bold text-foreground">
+          {t.bookingForm.title}
+        </h3>
+        <p className="mt-1.5 text-sm text-muted-foreground">
+          Select your group size to view live rates, dates, and instant confirmation directly on Airbnb.
+        </p>
       </div>
-      
-      <Button asChild className="w-full btn-primary relative">
-        <a 
-          href="https://www.airbnb.com/l/ZiLcS9MN" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          onClick={handleBookingClick}
-          data-analytics-location="booking_form"
-          data-suite="entire_place"
-        >
-          <Users className="mr-2 h-4 w-4" />
-          {t.bookingForm.checkAvailability}
-        </a>
-      </Button>
-    </form>
+
+      <div className="space-y-3">
+        {suites.map((suite) => {
+          const suiteKey = getSuiteFromUrl(suite.externalLink || "");
+          return (
+            <a
+              key={suite.id}
+              href={suite.externalLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => handleSuiteClick(suite.externalLink || "", suite.name)}
+              data-analytics-location="booking_form"
+              data-suite={suiteKey}
+              className="group flex items-center justify-between gap-4 rounded-xl border border-border/80 bg-secondary/45 p-4 transition-all hover:border-primary/60 hover:bg-secondary/80"
+            >
+              <div className="min-w-0">
+                <p className="font-serif text-lg font-bold text-foreground group-hover:text-primary transition-colors">
+                  {suite.name === "Entire Place" ? "Entire Place (Up to 20)" : suite.name}
+                </p>
+                <div className="mt-1 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1">
+                    <Users className="h-3.5 w-3.5 text-primary" />
+                    Up to {suite.capacity} guests
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <Maximize className="h-3.5 w-3.5 text-primary" />
+                    {suite.size.toLocaleString()} sq ft
+                  </span>
+                </div>
+              </div>
+              <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-primary px-3.5 py-2 text-xs font-semibold text-primary-foreground transition-opacity group-hover:opacity-90">
+                Check Dates
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </span>
+            </a>
+          );
+        })}
+      </div>
+
+      <div className="pt-2 flex flex-wrap items-center gap-4 text-xs text-muted-foreground border-t border-border/60">
+        <span className="inline-flex items-center gap-1.5">
+          <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
+          Superhost Verified
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
+          77 Five-Star Reviews
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <CheckCircle2 className="h-3.5 w-3.5 text-[#10B981]" />
+          Instant Booking
+        </span>
+      </div>
+    </div>
   );
 }

@@ -48,18 +48,17 @@ serve(async (req) => {
         .gte('started_at', startDate)
         .lte('started_at', endDate + 'T23:59:59.999Z');
 
-      // Filter out likely bots and internal traffic
-      // Bots typically: no device_type, unknown browser, or come from lovableproject.com referrer during dev
+      // Filter out likely bots and local/preview dev traffic
       const validSessions = (sessions || []).filter(s => {
         if (!s.device_type) return false;
         if (s.browser === 'Unknown') return false;
-        // Filter out preview/dev traffic
-        if (s.referrer?.includes('lovableproject.com')) return false;
-        if (s.referrer?.includes('lovable.dev')) return false;
+        // Filter out local preview traffic
+        if (s.referrer?.includes('localhost')) return false;
+        if (s.referrer?.includes('127.0.0.1')) return false;
         return true;
       });
       
-      // Count unique visitors (by visitor_id) - this is the primary metric like Lovable
+      // Count unique visitors (by visitor_id) as primary metric
       const uniqueVisitors = new Set(validSessions.map(s => s.visitor_id).filter(Boolean)).size;
       const totalSessions = validSessions.length;
       const bounces = validSessions.filter(s => s.is_bounce).length;
@@ -118,7 +117,7 @@ serve(async (req) => {
 
       return new Response(
         JSON.stringify({
-          // Primary metric: unique visitors (like Lovable)
+          // Primary metric: unique visitors
           totalVisitors: uniqueVisitors,
           totalSessions,
           pageviews: pageviewCount,
@@ -199,12 +198,12 @@ serve(async (req) => {
         .lte('started_at', endDateFull)
         .order('started_at');
       
-      // Filter valid sessions (exclude bots and dev traffic)
+      // Filter valid sessions (exclude bots and local dev traffic)
       const validSessions = (data || []).filter(s => {
         if (!s.device_type) return false;
         if (s.browser === 'Unknown') return false;
-        if (s.referrer?.includes('lovableproject.com')) return false;
-        if (s.referrer?.includes('lovable.dev')) return false;
+        if (s.referrer?.includes('localhost')) return false;
+        if (s.referrer?.includes('127.0.0.1')) return false;
         return true;
       });
       

@@ -13,7 +13,7 @@ LOCATION & OVERVIEW:
 - Location: Vernon, BC (Lake Okanagan area)
 - Address: 9194 Tronson Road, Vernon, BC V1H 1E2
 - Three luxury rental properties accommodating approximately 7, 12, and 20 guests
-- Signature amenities include: Hot tub, 3D LED "Infinite Walkway", 4-person karaoke room, arcade games & consoles
+- Signature amenities include: Hot tub, 3D LED Infinity Floor, 4-person karaoke room, arcade games & consoles
 
 YOUR ROLE:
 1. Answer questions about Haven at Deer Park using the information provided
@@ -22,7 +22,7 @@ YOUR ROLE:
 4. Operate in America/Vancouver timezone
 
 IMPORTANT GUIDELINES:
-- Prices and availability change frequently — always verify on the official Airbnb page
+- Prices and availability change frequently, always verify on the official Airbnb page
 - For special events or edge cases, recommend connecting with the host
 - Keep responses concise with 3-6 key bullets when listing facts
 - Always remind guests they can speak to a human anytime
@@ -139,7 +139,7 @@ serve(async (req) => {
       });
     }
 
-    // Handle human handoff — save lead, send notification to Lance
+    // Handle human handoff: save lead, send notification to Lance
     if (action === 'capture_and_notify') {
       console.log('Lead capture submitted -- saving lead and notifying Lance...');
 

@@ -8,6 +8,18 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
         disallow: ['/admin', '/admin/*'],
       },
+      {
+        userAgent: [
+          'GPTBot',
+          'OAI-SearchBot',
+          'PerplexityBot',
+          'ClaudeBot',
+          'Google-Extended',
+          'Applebot',
+        ],
+        allow: '/',
+        disallow: ['/admin', '/admin/*'],
+      },
     ],
     sitemap: 'https://havenatdeerpark.com/sitemap.xml',
   };

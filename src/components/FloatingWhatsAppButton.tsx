@@ -19,7 +19,7 @@ export function FloatingWhatsAppButton() {
       rel="noopener noreferrer"
       aria-label={t.contact.whatsappButton}
       title={t.contact.whatsappButton}
-      className="fixed bottom-4 left-4 sm:bottom-6 sm:left-6 z-40 flex items-center gap-2 rounded-full shadow-lg text-white transition-all duration-300 hover:scale-105 hover:shadow-xl h-12 w-12 sm:h-14 sm:w-auto sm:px-5 justify-center"
+      className="fixed bottom-5 left-5 z-40 flex items-center gap-2 rounded-full shadow-lg text-white transition-all duration-300 hover:scale-105 hover:shadow-xl h-12 w-12 sm:h-14 sm:w-auto sm:px-5 justify-center"
       style={{ backgroundColor: '#25D366' }}
     >
       <svg className="h-6 w-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
