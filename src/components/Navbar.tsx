@@ -61,11 +61,11 @@ export default function Navbar() {
             href="/"
             className="flex items-center gap-2.5 shrink-0 rounded-full pr-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           >
-            <span className="relative h-9 w-9 overflow-hidden rounded-full border border-primary/50 bg-[#0B1410] shrink-0">
+            <span className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-primary/55 bg-[#0B1410] p-1 shrink-0">
               <img
-                src="/images/Haven_Logo_Gold.png"
+                src="/images/haven-stag-gold.png"
                 alt="The Haven at Deer Park stag emblem"
-                className="h-full w-full object-cover object-left"
+                className="h-full w-full object-contain"
               />
             </span>
             <span className="hidden sm:flex flex-col leading-none">

@@ -60,11 +60,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 py-12">
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <span className="h-10 w-10 overflow-hidden rounded-full border border-primary/50 bg-[#0B1410] shrink-0">
+              <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-primary/55 bg-[#0B1410] p-1 shrink-0">
                 <img
-                  src="/images/Haven_Logo_Gold.png"
+                  src="/images/haven-stag-gold.png"
                   alt="The Haven at Deer Park emblem"
-                  className="h-full w-full object-cover object-left"
+                  className="h-full w-full object-contain"
                 />
               </span>
               <div>
