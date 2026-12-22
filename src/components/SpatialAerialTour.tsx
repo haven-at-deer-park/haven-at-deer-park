@@ -7,6 +7,40 @@ import { cn } from "@/lib/utils";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { trackAirbnbClick, getSuiteFromUrl } from "@/hooks/useAnalytics";
 
+/**
+ * 1 curated signature photo per zone for calm, cinematic scroll pacing.
+ * All 24 real property photos remain 1-click selectable via each card's A/B/C/D filmstrip.
+ */
+const SCROLL_SPINE_INDICES = [0, 4, 9, 14, 16, 22] as const;
+const DWELL_END = 0.50;
+const FADE_END = 0.82;
+const DAMPING = 0.09;
+const MANUAL_CLEAR_DELTA = 0.035;
+
+function computeSpineState(progress: number) {
+  const maxSeg = SCROLL_SPINE_INDICES.length - 1;
+  const clamped = Math.max(0, Math.min(1, progress));
+  const rawPos = clamped * maxSeg;
+  const seg = Math.min(maxSeg - 1, Math.floor(rawPos));
+  const local = rawPos - seg;
+
+  let blend = 0;
+  if (local >= FADE_END) {
+    blend = 1;
+  } else if (local > DWELL_END) {
+    const t = (local - DWELL_END) / (FADE_END - DWELL_END);
+    blend = t * t * (3 - 2 * t);
+  }
+
+  const baseIdx = SCROLL_SPINE_INDICES[seg];
+  const nextIdx = SCROLL_SPINE_INDICES[seg + 1];
+  const displayZoneIdx = blend >= 0.5 ? seg + 1 : seg;
+  const displayFrameIdx = blend >= 0.5 ? nextIdx : baseIdx;
+  const holdLocal = Math.min(1, local / Math.max(0.01, DWELL_END));
+
+  return { baseIdx, nextIdx, blend, displayZoneIdx, displayFrameIdx, holdLocal };
+}
+
 function drawCover(
   ctx: CanvasRenderingContext2D,
   img: HTMLImageElement,
@@ -39,12 +73,15 @@ export default function SpatialAerialTour() {
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<Map<number, HTMLImageElement>>(new Map());
-  const progressRef = useRef(0);
+  const targetProgressRef = useRef(0);
+  const displayProgressRef = useRef(0);
+  const overrideAnchorProgressRef = useRef<number | null>(null);
   const overrideFrameRef = useRef<number | null>(null);
   const rafRef = useRef<number | null>(null);
+  const lastUiRef = useRef<{ zone: number; frame: number }>({ zone: 0, frame: SCROLL_SPINE_INDICES[0] });
 
   const [activeZoneIdx, setActiveZoneIdx] = useState(0);
-  const [activeFrameIdx, setActiveFrameIdx] = useState(0);
+  const [activeFrameIdx, setActiveFrameIdx] = useState<number>(SCROLL_SPINE_INDICES[0]);
   const [dockVisible, setDockVisible] = useState(true);
   const [manualFrame, setManualFrame] = useState<number | null>(null);
 
@@ -80,29 +117,31 @@ export default function SpatialAerialTour() {
     ctx.fillStyle = "#0B1410";
     ctx.fillRect(0, 0, cw, ch);
 
-    const maxIdx = TOUR_FRAMES.length - 1;
-    const p = overrideFrameRef.current !== null ? overrideFrameRef.current : progressRef.current * maxIdx;
-    const baseIdx = Math.max(0, Math.min(maxIdx, Math.floor(p)));
-    const nextIdx = Math.min(maxIdx, baseIdx + 1);
-    const blend = overrideFrameRef.current !== null ? 0 : Math.max(0, Math.min(1, p - baseIdx));
+    const state = computeSpineState(displayProgressRef.current);
+    const hasOverride = overrideFrameRef.current !== null;
+    const baseIdx = hasOverride ? overrideFrameRef.current! : state.baseIdx;
+    const nextIdx = hasOverride ? baseIdx : state.nextIdx;
+    const blend = hasOverride ? 0 : state.blend;
 
-    // Preload current + nearby frames
-    for (let i = Math.max(0, baseIdx - 1); i <= Math.min(maxIdx, nextIdx + 2); i++) {
-      preloadFrame(i);
-    }
+    // Preload current + adjacent spine photos
+    SCROLL_SPINE_INDICES.forEach((frameIdx, sIdx) => {
+      if (Math.abs(sIdx - state.displayZoneIdx) <= 2) preloadFrame(frameIdx);
+    });
+    if (hasOverride) preloadFrame(baseIdx);
 
     let baseImg = imagesRef.current.get(baseIdx);
     if (!baseImg) {
-      for (let i = baseIdx - 1; i >= 0; i--) {
-        if (imagesRef.current.has(i)) {
-          baseImg = imagesRef.current.get(i);
+      for (let i = state.displayZoneIdx; i >= 0; i--) {
+        const candidate = imagesRef.current.get(SCROLL_SPINE_INDICES[i]);
+        if (candidate) {
+          baseImg = candidate;
           break;
         }
       }
     }
     const nextImg = imagesRef.current.get(nextIdx);
-    const driftScale = 1.03 + blend * 0.04;
-    const driftY = (blend - 0.5) * -12;
+    const driftScale = hasOverride ? 1.02 : 1.02 + state.holdLocal * 0.03;
+    const driftY = hasOverride ? 0 : (state.holdLocal - 0.5) * -8;
 
     if (baseImg) {
       ctx.globalAlpha = 1;
@@ -111,16 +150,27 @@ export default function SpatialAerialTour() {
 
     if (nextImg && nextIdx !== baseIdx && blend > 0.01) {
       ctx.globalAlpha = blend;
-      drawCover(ctx, nextImg, cw, ch, 1.07 - blend * 0.03, (1 - blend) * 10);
+      drawCover(ctx, nextImg, cw, ch, 1.05 - blend * 0.025, (1 - blend) * 8);
     }
 
     ctx.globalAlpha = 1;
     ctx.restore();
+
+    if (!hasOverride) {
+      if (lastUiRef.current.zone !== state.displayZoneIdx) {
+        lastUiRef.current.zone = state.displayZoneIdx;
+        setActiveZoneIdx(state.displayZoneIdx);
+      }
+      if (lastUiRef.current.frame !== state.displayFrameIdx) {
+        lastUiRef.current.frame = state.displayFrameIdx;
+        setActiveFrameIdx(state.displayFrameIdx);
+      }
+    }
   }, [preloadFrame]);
 
   useEffect(() => {
-    // Eagerly preload hero + first zone
-    [0, 1, 2, 3, 4].forEach(preloadFrame);
+    // Eagerly preload all 6 signature scroll keyframes for seamless crossfades
+    SCROLL_SPINE_INDICES.forEach(preloadFrame);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -132,29 +182,34 @@ export default function SpatialAerialTour() {
       const scrolled = Math.max(0, Math.min(totalScrollable, -rect.top));
       const p = scrolled / totalScrollable;
 
-      if (Math.abs(p - progressRef.current) > 0.002) {
+      targetProgressRef.current = p;
+      if (reducedMotion) {
+        displayProgressRef.current = p;
+      }
+
+      if (
+        overrideFrameRef.current !== null &&
+        overrideAnchorProgressRef.current !== null &&
+        Math.abs(p - overrideAnchorProgressRef.current) > MANUAL_CLEAR_DELTA
+      ) {
         overrideFrameRef.current = null;
+        overrideAnchorProgressRef.current = null;
         setManualFrame(null);
       }
-      progressRef.current = p;
 
       const belowStage = rect.bottom < window.innerHeight * 0.55;
       setDockVisible(!belowStage);
 
-      const zoneIdx = Math.min(
-        TOUR_ZONES.length - 1,
-        Math.max(0, Math.floor(p * TOUR_ZONES.length))
-      );
-      const frameIdx = Math.min(
-        TOUR_FRAMES.length - 1,
-        Math.max(0, Math.round(p * (TOUR_FRAMES.length - 1)))
-      );
-      setActiveZoneIdx(zoneIdx);
-      setActiveFrameIdx(frameIdx);
       renderCanvas();
     };
 
     const tick = () => {
+      const diff = targetProgressRef.current - displayProgressRef.current;
+      if (Math.abs(diff) > 0.0005) {
+        displayProgressRef.current += diff * DAMPING;
+      } else {
+        displayProgressRef.current = targetProgressRef.current;
+      }
       renderCanvas();
       if (!reducedMotion) {
         rafRef.current = window.requestAnimationFrame(tick);
@@ -162,9 +217,14 @@ export default function SpatialAerialTour() {
     };
 
     handleScroll();
+    displayProgressRef.current = targetProgressRef.current;
+    renderCanvas();
+
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("resize", handleScroll, { passive: true });
-    rafRef.current = window.requestAnimationFrame(tick);
+    if (!reducedMotion) {
+      rafRef.current = window.requestAnimationFrame(tick);
+    }
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
@@ -174,10 +234,15 @@ export default function SpatialAerialTour() {
   }, [preloadFrame, renderCanvas]);
 
   const jumpToZone = (idx: number) => {
+    overrideFrameRef.current = null;
+    overrideAnchorProgressRef.current = null;
+    setManualFrame(null);
+    if (idx === 0) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
     const targetEl = document.getElementById(TOUR_ZONES[idx].id);
     if (targetEl) {
-      overrideFrameRef.current = null;
-      setManualFrame(null);
       targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   };
@@ -185,6 +250,8 @@ export default function SpatialAerialTour() {
   const selectFrame = (frameIdx: number) => {
     preloadFrame(frameIdx);
     overrideFrameRef.current = frameIdx;
+    overrideAnchorProgressRef.current = targetProgressRef.current;
+    lastUiRef.current.frame = frameIdx;
     setManualFrame(frameIdx);
     setActiveFrameIdx(frameIdx);
     renderCanvas();
@@ -228,7 +295,7 @@ export default function SpatialAerialTour() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              "linear-gradient(180deg, rgba(11,20,16,0.52) 0%, rgba(11,20,16,0.22) 38%, rgba(11,20,16,0.48) 72%, rgba(11,20,16,0.86) 100%)",
+              "radial-gradient(ellipse 80% 70% at 18% 82%, rgba(11,20,16,0.84) 0%, rgba(11,20,16,0.58) 48%, rgba(11,20,16,0) 82%), linear-gradient(180deg, rgba(11,20,16,0.48) 0%, rgba(11,20,16,0.16) 36%, rgba(11,20,16,0.54) 70%, rgba(11,20,16,0.88) 100%)",
           }}
         />
       </div>
@@ -245,24 +312,38 @@ export default function SpatialAerialTour() {
               key={zone.id}
               id={zone.id}
               className={cn(
-                "relative flex min-h-[100svh] w-full items-center px-4 sm:px-6 lg:px-10 py-24 pb-28",
-                isHero && "items-end pb-28 sm:pb-32",
+                "relative flex w-full px-4 sm:px-6 lg:px-10",
+                isHero
+                  ? "min-h-[145svh] items-start pt-0 pb-0"
+                  : "min-h-[130svh] md:min-h-[160svh] items-center py-24 pb-28",
                 !isHero && zone.alignment === "right" && "justify-end lg:pr-20",
                 !isHero && zone.alignment === "center" && "justify-center",
                 !isHero && zone.alignment === "left" && "justify-start"
               )}
             >
               {isHero ? (
-                <div className="container max-w-6xl mx-auto">
+                <div className="container max-w-6xl mx-auto min-h-[100svh] flex items-end pb-28 sm:pb-32">
                   <div className="max-w-3xl">
                     <span className="inline-flex items-center gap-2 rounded-full border border-[#C8B273]/45 bg-[#0B1410]/70 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#DFCA8B] backdrop-blur-md mb-5">
                       <Compass className="h-3.5 w-3.5" />
                       {t.hero.subtitle}
                     </span>
-                    <h1 className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold leading-[0.98] tracking-tight text-[#FAF7F2] drop-shadow-sm">
+                    <h1
+                      className="font-serif text-5xl sm:text-6xl md:text-7xl lg:text-[5.25rem] font-bold leading-[0.98] tracking-tight text-white"
+                      style={{
+                        textShadow:
+                          "0 2px 6px rgba(0,0,0,0.88), 0 8px 28px rgba(0,0,0,0.78)",
+                      }}
+                    >
                       {t.hero.title}
                     </h1>
-                    <p className="mt-5 max-w-2xl text-base sm:text-lg text-[#FAF7F2]/90 leading-relaxed drop-shadow-sm">
+                    <p
+                      className="mt-5 max-w-2xl text-base sm:text-lg font-medium text-[#FAF7F2] leading-relaxed"
+                      style={{
+                        textShadow:
+                          "0 1px 3px rgba(0,0,0,0.96), 0 3px 14px rgba(0,0,0,0.90), 0 0 24px rgba(11,20,16,0.85)",
+                      }}
+                    >
                       {t.hero.description}
                     </p>
                     <div className="mt-7 flex flex-wrap items-center gap-3">

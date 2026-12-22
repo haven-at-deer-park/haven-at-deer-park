@@ -134,10 +134,10 @@ export default function Index() {
                     <Flame className="h-3 w-3" />
                     Year-Round Outdoor Spa
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-3xl font-bold">
+                  <h3 className="font-serif text-2xl sm:text-3xl font-bold [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
                     {t.home.amenities.features.hotTub.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#FAF7F2]/85 max-w-lg">
+                  <p className="mt-2 text-sm text-[#FAF7F2] max-w-lg [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
                     {t.home.amenities.features.hotTub.description}
                   </p>
                 </div>
@@ -158,10 +158,10 @@ export default function Index() {
                     <Music className="h-3 w-3" />
                     Soundproofed Recreation
                   </span>
-                  <h3 className="font-serif text-2xl font-bold">
+                  <h3 className="font-serif text-2xl font-bold [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
                     {t.home.amenities.features.entertainment.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[#FAF7F2]/85">
+                  <p className="mt-2 text-sm text-[#FAF7F2] [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
                     {t.home.amenities.features.entertainment.description}
                   </p>
                 </div>
